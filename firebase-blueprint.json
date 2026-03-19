@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "userProfile": {
+      "title": "User Profile",
+      "description": "Stores user-specific data and progress stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bodyWeight": { "type": "number" },
+        "photoUrl": { "type": "string" },
+        "level": { "type": "number" },
+        "workoutsCompleted": { "type": "number" }
+      },
+      "required": ["userId"]
+    },
+    "workout": {
+      "title": "Workout",
+      "description": "A single workout session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "name": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "completed"] }
+      },
+      "required": ["userId", "date", "status"]
+    },
+    "workoutSet": {
+      "title": "Workout Set",
+      "description": "A single set within an exercise during a workout.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "workoutId": { "type": "string" },
+        "exerciseId": { "type": "string" },
+        "reps": { "type": "number" },
+        "weight": { "type": "number" },
+        "rpe": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["workoutId", "exerciseId", "reps", "weight", "completed", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "userProfile",
+      "description": "User profile data."
+    },
+    "/workouts/{workoutId}": {
+      "schema": "workout",
+      "description": "Workout sessions."
+    },
+    "/workouts/{workoutId}/sets/{setId}": {
+      "schema": "workoutSet",
+      "description": "Sets within a specific workout."
+    }
+  }
+}
